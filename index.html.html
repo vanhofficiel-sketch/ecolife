@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLife - Recyclage Innovant &amp; Impact Social</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+    }
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Syne', sans-serif;
+    }
+    .card-hover {
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-12px) rotate(-1deg);
+      box-shadow: 0 30px 60px rgba(22, 163, 74, 0.2), 0 0 0 1px rgba(22, 163, 74, 0.1);
+    }
+    .scroll-smooth {
+      scroll-behavior: smooth;
+    }
+    
+    .illustration-glow {
+      filter: drop-shadow(0 8px 24px rgba(22, 163, 74, 0.15));
+    }
+    
+    /* Animations hyperactives */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-20px) rotate(5deg); }
+      66% { transform: translateY(-10px) rotate(-5deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+      }
+      50% { 
+        transform: scale(1.1);
+        box-shadow: 0 0 20px 10px rgba(245, 158, 11, 0);
+      }
+    }
+    
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+      50% { transform: scale(1.2) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-5px) rotate(-5deg); }
+      75% { transform: translateX(5px) rotate(5deg); }
+    }
+    
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(20deg); }
+      75% { transform: rotate(-20deg); }
+    }
+    
+    .float-icon {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .pulse-icon {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .spin-icon {
+      animation: spin-slow 8s linear infinite;
+    }
+    
+    .bounce-icon {
+      animation: bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    .shake-icon:hover {
+      animation: shake 0.5s ease-in-out infinite;
+    }
+    
+    .wave-icon:hover {
+      animation: wave 0.6s ease-in-out infinite;
+      transform-origin: 70% 70%;
+    }
+    
+    /* Gradient animé */
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .animated-gradient {
+      background: linear-gradient(-45deg, #1a1a1a, #2d2d2d, #1a1a1a, #000000);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    /* Particules flottantes */
+    @keyframes particle-float {
+      0% { transform: translateY(0) translateX(0) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) translateX(20px) scale(1); opacity: 0; }
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #f59e0b;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full scroll-smooth">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #f8faf9;"><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" style="background-color: #1a1a1a; border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16"><a href="#accueil" class="text-xl font-bold" style="color: #ffffff;">EcoLife</a> <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center space-x-8"><a href="#accueil" class="text-sm font-medium transition-colors nav-link" style="color: #a0a0a0;" data-fr="Accueil" data-en="Home">Accueil</a> <a href="#apropos" class="text-sm font-medium transition-colors nav-link" style="color: #a0a0a0;" data-fr="À Propos" data-en="About">À Propos</a> <a href="#activites" class="text-sm font-medium transition-colors nav-link" style="color: #a0a0a0;" data-fr="Produits" data-en="Products">Produits</a> <a href="#impact" class="text-sm font-medium transition-colors nav-link" style="color: #a0a0a0;" data-fr="Impact" data-en="Impact">Impact</a> <button id="lang-toggle" class="px-4 py-2 text-sm font-medium transition-colors rounded-lg" style="background-color: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2);"> 🌐 <span id="current-lang">FR</span> </button> <a href="#contact" class="px-6 py-2 text-sm font-medium transition-colors nav-link" style="background-color: #ffffff; color: #1a1a1a;" data-fr="Contact" data-en="Contact">Contact</a>
+      </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="lg:hidden p-2" style="color: #ffffff;">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="lg:hidden hidden pb-4">
+      <div class="flex flex-col space-y-3"><a href="#accueil" class="py-2 text-sm nav-link" style="color: #a0a0a0;" data-fr="Accueil" data-en="Home">Accueil</a> <a href="#apropos" class="py-2 text-sm nav-link" style="color: #a0a0a0;" data-fr="À Propos" data-en="About">À Propos</a> <a href="#activites" class="py-2 text-sm nav-link" style="color: #a0a0a0;" data-fr="Produits" data-en="Products">Produits</a> <a href="#impact" class="py-2 text-sm nav-link" style="color: #a0a0a0;" data-fr="Impact" data-en="Impact">Impact</a> <button id="lang-toggle-mobile" class="px-4 py-2 text-sm font-medium transition-colors rounded-lg text-left" style="background-color: rgba(255,255,255,0.1); color: #a0a0a0; border: 1px solid rgba(255,255,255,0.2);"> 🌐 Français / English </button> <a href="#contact" class="px-6 py-2 text-sm font-medium mt-2 inline-block nav-link" style="background-color: #ffffff; color: #1a1a1a;" data-fr="Contact" data-en="Contact">Contact</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="accueil" class="min-h-screen flex items-center pt-16 md:pt-20 relative overflow-hidden" style="background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);">
+    <div id="particles-container" class="absolute inset-0 pointer-events-none"></div><!-- Formes décoratives -->
+    <div class="absolute top-20 right-10 w-32 h-32 md:w-64 md:h-64 rounded-full opacity-20" style="background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);"></div>
+    <div class="absolute bottom-20 left-10 w-48 h-48 md:w-96 md:h-96 rounded-full opacity-10" style="background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);"></div>
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-24 relative z-10">
+     <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-16 md:mb-24 lg:mb-32">
+       <div class="order-2 lg:order-1">
+        <div class="inline-block px-4 py-2 rounded-full mb-4 md:mb-6 backdrop-blur-sm" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);"><span class="text-white font-semibold text-xs md:text-sm" data-translate="hero_badge">🌍 Impact Positif Garanti</span>
+        </div>
+        <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-4 md:mb-8" style="color: #ffffff; text-shadow: 0 2px 20px rgba(0,0,0,0.1);">Transformer les Déchets en Opportunités</h1>
+        <p id="hero-subtitle" class="text-base sm:text-lg md:text-xl lg:text-2xl mb-6 md:mb-12 leading-relaxed" style="color: rgba(255,255,255,0.95);">Pionnier du recyclage des plastiques et pneus usagés, EcoLife crée des produits durables tout en offrant une seconde chance aux personnes vulnérables.</p>
+        <div class="flex flex-col sm:flex-row gap-3 md:gap-4"><a href="#activites" class="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 font-bold text-base md:text-lg rounded-2xl transition-all hover:scale-105 hover:shadow-2xl" style="background-color: #ffffff; color: #059669;"> <span data-translate="hero_btn_products">Découvrir Nos Produits</span>
+          <svg class="w-4 h-4 md:w-5 md:h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg></a> <a href="#contact" class="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 font-bold text-base md:text-lg rounded-2xl border-2 transition-all hover:scale-105 backdrop-blur-sm" style="border-color: rgba(255,255,255,0.5); color: #ffffff; background: rgba(255,255,255,0.1);"> <span data-translate="hero_btn_contact">Nous Contacter</span> </a>
+        </div>
+       </div><!-- Illustration héro -->
+       <div class="relative illustration-glow order-1 lg:order-2">
+        <svg viewbox="0 0 500 500" class="w-full h-auto max-w-md mx-auto lg:max-w-full"><!-- Terre/Globe avec recyclage --> <defs>
+          <lineargradient id="earthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#34d399;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+          </lineargradient>
+          <lineargradient id="plantGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#86efac;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#22c55e;stop-opacity:1" />
+          </lineargradient>
+         </defs> <!-- Globe principal --> <circle cx="250" cy="250" r="150" fill="url(#earthGrad)" opacity="0.9" /> <circle cx="250" cy="250" r="150" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.3" /> <!-- Continents stylisés --> <path d="M180 200 Q200 180 220 190 L240 200 Q250 190 260 200 L270 210 Q260 220 250 210 L230 220 Q210 210 200 220 L180 210 Z" fill="#047857" opacity="0.6" /> <path d="M260 270 Q280 260 300 275 L310 290 Q300 300 285 290 L270 295 Q265 285 260 290 Z" fill="#047857" opacity="0.6" /> <!-- Flèches de recyclage autour --> <g class="float-icon">
+          <path d="M250 80 L250 100 M250 80 L240 90 M250 80 L260 90" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" />
+          <circle cx="250" cy="70" r="8" fill="#fbbf24" />
+         </g> <g class="float-icon" style="animation-delay: 0.3s;">
+          <path d="M380 180 L365 190 M380 180 L375 165 M380 180 L395 175" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" />
+          <circle cx="390" cy="170" r="8" fill="#fbbf24" />
+         </g> <g class="float-icon" style="animation-delay: 0.6s;">
+          <path d="M380 320 L365 310 M380 320 L395 325 M380 320 L375 335" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" />
+          <circle cx="390" cy="330" r="8" fill="#fbbf24" />
+         </g> <!-- Plantes qui poussent --> <g class="pulse-icon">
+          <path d="M150 300 Q150 280 160 270 Q170 260 175 250" stroke="url(#plantGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
+          <ellipse cx="178" cy="245" rx="12" ry="18" fill="#86efac" opacity="0.8" />
+          <ellipse cx="168" cy="248" rx="10" ry="15" fill="#86efac" opacity="0.8" />
+         </g> <g class="pulse-icon" style="animation-delay: 0.4s;">
+          <path d="M340 350 Q340 330 350 320 Q360 310 365 300" stroke="url(#plantGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
+          <ellipse cx="368" cy="295" rx="12" ry="18" fill="#86efac" opacity="0.8" />
+          <ellipse cx="358" cy="298" rx="10" ry="15" fill="#86efac" opacity="0.8" />
+         </g> <!-- Symbole recyclage au centre --> <g transform="translate(250, 250)">
+          <path d="M-30,-15 L0,-50 L30,-15 L20,-15 L20,15 L-20,15 L-20,-15 Z" fill="#ffffff" opacity="0.9" class="spin-icon" />
+          <path d="M15,20 L50,50 L15,80 L15,70 L-15,70 L-15,30 L15,30 Z" fill="#ffffff" opacity="0.9" class="spin-icon" />
+          <path d="M-20,15 L-50,15 L-50,45 L-60,45 L-40,75 L-20,45 L-30,45 L-30,25 L-20,25 Z" fill="#ffffff" opacity="0.9" class="spin-icon" />
+         </g>
+        </svg>
+       </div>
+      </div><!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 backdrop-blur-md p-4 md:p-8 rounded-2xl md:rounded-3xl" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);">
+       <div class="text-center">
+        <div class="text-3xl sm:text-4xl md:text-5xl font-bold mb-1 md:mb-2" style="color: #ffffff;">
+         500+
+        </div>
+        <div class="text-xs sm:text-sm font-medium" style="color: rgba(255,255,255,0.9);" data-translate="stat1">
+         Tonnes Recyclées
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl sm:text-4xl md:text-5xl font-bold mb-1 md:mb-2" style="color: #ffffff;">
+         150+
+        </div>
+        <div class="text-xs sm:text-sm font-medium" style="color: rgba(255,255,255,0.9);" data-translate="stat2">
+         Emplois Créés
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl sm:text-4xl md:text-5xl font-bold mb-1 md:mb-2" style="color: #ffffff;">
+         80+
+        </div>
+        <div class="text-xs sm:text-sm font-medium" style="color: rgba(255,255,255,0.9);" data-translate="stat3">
+         Vies Transformées
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl sm:text-4xl md:text-5xl font-bold mb-1 md:mb-2" style="color: #ffffff;">
+         25+
+        </div>
+        <div class="text-xs sm:text-sm font-medium" style="color: rgba(255,255,255,0.9);" data-translate="stat4">
+         Partenaires
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- À Propos Section -->
+   <section id="apropos" class="py-24 md:py-32" style="background-color: #ffffff;">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="mb-20">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: #1a1a1a;" data-translate="about_title">À Propos d'EcoLife</h2>
+      <p class="text-xl leading-relaxed max-w-3xl" style="color: #666666;" data-translate="about_intro">Fondée en 2020, EcoLife transforme les déchets plastiques et les pneus usagés en produits durables, tout en créant des opportunités d'emploi pour les personnes en situation de vulnérabilité.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-12 mb-20">
+      <div>
+       <h3 class="text-xl font-bold mb-4" style="color: #1a1a1a;" data-translate="mission_title">Mission</h3>
+       <p id="mission-text" style="color: #666666;">Transformer les déchets plastiques en produits durables tout en réinsérant les personnes vulnérables.</p>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold mb-4" style="color: #1a1a1a;" data-translate="vision_title">Vision</h3>
+       <p style="color: #666666;" data-translate="vision_text">Devenir le leader africain de l'économie circulaire inclusive d'ici 2030.</p>
+      </div>
+      <div>
+       <h3 class="text-xl font-bold mb-4" style="color: #1a1a1a;" data-translate="values_title">Valeurs</h3>
+       <p style="color: #666666;" data-translate="values_text">Innovation, Solidarité, Durabilité, Intégrité</p>
+      </div>
+     </div><!-- Leadership Section -->
+     <div class="text-center mb-12">
+      <h3 class="text-3xl md:text-4xl font-bold mb-4" style="color: #1a1a1a;" data-translate="leadership_title">Notre Leadership</h3>
+      <p class="text-lg" style="color: #666666;" data-translate="leadership_subtitle">Une vision audacieuse portée par des leaders engagés</p>
+     </div>
+     <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-8"><!-- Pryma Vanh MPASSI -->
+       <div class="p-8 rounded-3xl card-hover" style="background-color: #f8faf9; border: 2px solid #10b981;">
+        <div class="flex flex-col items-center text-center">
+         <div class="w-32 h-32 rounded-full flex items-center justify-center flex-shrink-0 pulse-icon mb-6" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"><span class="text-5xl">👨‍💼</span>
+         </div>
+         <h4 class="text-2xl font-bold mb-2" style="color: #0d503c;">Pryma Vanh MPASSI</h4>
+         <div class="inline-block px-4 py-2 rounded-full mb-4" style="background-color: rgba(245, 158, 11, 0.2);"><span class="font-semibold text-sm" style="color: #f59e0b;">Cofondateur &amp; Directeur Général</span>
+         </div>
+         <p class="leading-relaxed mb-4" style="color: #4a5568;">Visionnaire passionné par l'économie circulaire et l'impact social, Pryma Vanh MPASSI dirige EcoLife avec la conviction que business et solidarité peuvent créer un avenir durable pour tous.</p>
+         <div class="flex flex-wrap gap-2 justify-center"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(16, 185, 129, 0.1); color: #0d503c;">Innovation</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(16, 185, 129, 0.1); color: #0d503c;">Leadership</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(16, 185, 129, 0.1); color: #0d503c;">Impact Social</span>
+         </div>
+        </div>
+       </div><!-- Louise Busoba -->
+       <div class="p-8 rounded-3xl card-hover" style="background-color: #f8faf9; border: 2px solid #f59e0b;">
+        <div class="flex flex-col items-center text-center">
+         <div class="w-32 h-32 rounded-full flex items-center justify-center flex-shrink-0 pulse-icon mb-6" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); animation-delay: 0.3s;"><span class="text-5xl">👩‍��</span>
+         </div>
+         <h4 class="text-2xl font-bold mb-2" style="color: #0d503c;">Louise Busoba</h4>
+         <div class="inline-block px-4 py-2 rounded-full mb-4" style="background-color: rgba(16, 185, 129, 0.2);"><span class="font-semibold text-sm" style="color: #0d503c;">Cofondatrice &amp; Directrice Impact Social</span>
+         </div>
+         <p class="leading-relaxed mb-4" style="color: #4a5568;">Experte en développement social et inclusion, Louise Busoba pilote les programmes de réinsertion d'EcoLife avec une approche humaine qui transforme des vies et crée un impact durable dans les communaut��s.</p>
+         <div class="flex flex-wrap gap-2 justify-center"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(245, 158, 11, 0.2); color: #d97706;">Inclusion</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(245, 158, 11, 0.2); color: #d97706;">Empowerment</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(245, 158, 11, 0.2); color: #d97706;">Transformation</span>
+         </div>
+        </div>
+       </div><!-- Firstson Ngot -->
+       <div class="p-8 rounded-3xl card-hover" style="background-color: #f8faf9; border: 2px solid #3b82f6;">
+        <div class="flex flex-col items-center text-center">
+         <div class="w-32 h-32 rounded-full flex items-center justify-center flex-shrink-0 pulse-icon mb-6" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); animation-delay: 0.6s;"><span class="text-5xl">👨‍🔬</span>
+         </div>
+         <h4 class="text-2xl font-bold mb-2" style="color: #0d503c;">Firstson Ngot</h4>
+         <div class="inline-block px-4 py-2 rounded-full mb-4" style="background-color: rgba(59, 130, 246, 0.2);"><span class="font-semibold text-sm" style="color: #2563eb;">Directeur R&amp;D</span>
+         </div>
+         <p class="leading-relaxed mb-4" style="color: #4a5568;">Ingénieur innovant à la tête de la recherche et développement, Firstson Ngot conçoit les technologies brevetées qui permettent à EcoLife de transformer les déchets en produits de haute qualité.</p>
+         <div class="flex flex-wrap gap-2 justify-center"><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(59, 130, 246, 0.1); color: #2563eb;">Technologie</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(59, 130, 246, 0.1); color: #2563eb;">R&amp;D</span> <span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(59, 130, 246, 0.1); color: #2563eb;">Innovation</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Nos Activités Section -->
+   <section id="activites" class="py-20 md:py-28" style="background-color: #f8faf9;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: rgba(245, 158, 11, 0.2); color: #f59e0b;">Nos Créations</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display mb-6" style="color: #0d503c;">Nos Activités &amp; Produits</h2>
+      <p class="text-lg max-w-3xl mx-auto" style="color: #4a5568;">Des produits innovants fabriqués à partir de déchets recyclés, alliant qualité, durabilité et responsabilité sociale.</p>
+     </div><!-- Process Timeline -->
+     <div class="mb-20 p-8 rounded-3xl" style="background-color: #ffffff;">
+      <h3 class="text-2xl font-bold font-display text-center mb-10" style="color: #0d503c;">Notre Processus de Fabrication</h3>
+      <div class="grid md:grid-cols-4 gap-6">
+       <div class="text-center relative">
+        <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center spin-icon" style="background-color: #0d503c;"><span class="text-2xl">📦</span>
+        </div>
+        <h4 class="font-bold mb-2" style="color: #0d503c;">1. Collecte</h4>
+        <p class="text-sm" style="color: #4a5568;">Récupération des plastiques et pneus usagés aupr��s de nos partenaires</p>
+       </div>
+       <div class="text-center relative">
+        <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center pulse-icon" style="background-color: #1a7a5c;"><span class="text-2xl">🔬</span>
+        </div>
+        <h4 class="font-bold mb-2" style="color: #0d503c;">2. Tri &amp; Nettoyage</h4>
+        <p class="text-sm" style="color: #4a5568;">Sélection rigoureuse et préparation des matériaux</p>
+       </div>
+       <div class="text-center relative">
+        <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center float-icon" style="background-color: #2d9a6e;"><span class="text-2xl">⚙️</span>
+        </div>
+        <h4 class="font-bold mb-2" style="color: #0d503c;">3. Transformation</h4>
+        <p class="text-sm" style="color: #4a5568;">Broyage, fusion et moulage avec notre technologie brevetée</p>
+       </div>
+       <div class="text-center relative">
+        <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center pulse-icon" style="background-color: #f59e0b; animation-delay: 0.5s;"><span class="text-2xl">✨</span>
+        </div>
+        <h4 class="font-bold mb-2" style="color: #0d503c;">4. Produit Fini</h4>
+        <p class="text-sm" style="color: #4a5568;">Contrôle qualité et distribution de produits durables</p>
+       </div>
+      </div>
+     </div><!-- Products Grid -->
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Product 1 -->
+      <div class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);">
+       <div class="h-56 flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+        <svg class="w-full h-full" viewbox="0 0 200 150" fill="none"><!-- Pavés empilés avec perspective --> <defs>
+          <lineargradient id="pave1" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+          </lineargradient>
+         </defs> <!-- Ombre --> <ellipse cx="100" cy="130" rx="60" ry="8" fill="#047857" opacity="0.2" /> <!-- Pavé arrière --> <path d="M60 70 L80 60 L120 60 L140 70 L140 95 L120 105 L80 105 L60 95 Z" fill="#059669" opacity="0.7" /> <path d="M80 60 L120 60 L120 105 L80 105 Z" fill="url(#pave1)" /> <path d="M120 60 L140 70 L140 95 L120 105 Z" fill="#047857" /> <!-- Pavé avant gauche --> <path d="M40 85 L60 75 L100 75 L120 85 L120 110 L100 120 L60 120 L40 110 Z" fill="#10b981" opacity="0.8" /> <path d="M60 75 L100 75 L100 120 L60 120 Z" fill="url(#pave1)" /> <path d="M100 75 L120 85 L120 110 L100 120 Z" fill="#059669" /> <!-- Pavé avant droit --> <path d="M100 85 L120 75 L160 75 L180 85 L180 110 L160 120 L120 120 L100 110 Z" fill="#10b981" opacity="0.9" /> <path d="M120 75 L160 75 L160 120 L120 120 Z" fill="url(#pave1)" /> <path d="M160 75 L180 85 L180 110 L160 120 Z" fill="#059669" /> <!-- Détails de texture --> <line x1="80" y1="85" x2="80" y2="115" stroke="#ffffff" stroke-width="1" opacity="0.3" /> <line x1="140" y1="85" x2="140" y2="115" stroke="#ffffff" stroke-width="1" opacity="0.3" /> <!-- Symbole recyclage --> <circle cx="170" cy="25" r="12" fill="#fbbf24" /> <path d="M165 22 L167 20 L169 22 M167 20 L167 25 M170 28 L168 30 L166 28 M168 30 L172 30" stroke="#047857" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center justify-between mb-3">
+         <h4 class="text-xl font-bold" style="color: #0d503c;">Pavés Écologiques</h4><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(13, 80, 60, 0.1); color: #0d503c;">Bestseller</span>
+        </div>
+        <p class="mb-4" style="color: #4a5568;">Pavés autobloquants fabriqués à partir de plastique recyclé. Plus résistants et durables que le béton traditionnel.</p>
+        <ul class="space-y-2 text-sm" style="color: #4a5568;">
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Résistance supérieure aux intempéries</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>20% plus légers que le béton</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Multiples coloris disponibles</span></li>
+        </ul>
+       </div>
+      </div><!-- Product 2 -->
+      <div class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);">
+       <div class="h-56 flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+        <svg class="w-full h-full" viewbox="0 0 200 150" fill="none"><defs>
+          <lineargradient id="sandal1" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+          </lineargradient>
+          <lineargradient id="tire" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#374151;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#1f2937;stop-opacity:1" />
+          </lineargradient>
+         </defs> <!-- Ombre --> <ellipse cx="100" cy="125" rx="70" ry="10" fill="#d97706" opacity="0.2" /> <!-- Sandale gauche --> <g transform="translate(-10, 0)"><!-- Semelle (texture pneu) -->
+          <ellipse cx="70" cy="95" rx="35" ry="15" fill="url(#tire)" />
+          <path d="M40 90 Q70 85 100 90" stroke="#6b7280" stroke-width="1.5" fill="none" opacity="0.5" />
+          <path d="M42 95 Q70 90 98 95" stroke="#6b7280" stroke-width="1.5" fill="none" opacity="0.5" />
+          <path d="M45 100 Q70 95 95 100" stroke="#6b7280" stroke-width="1.5" fill="none" opacity="0.5" /> <!-- Lanières -->
+          <path d="M50 90 Q55 70 60 65 Q65 60 70 65 Q75 70 80 65 Q85 60 90 65 Q95 70 100 90" fill="url(#sandal1)" />
+          <path d="M55 92 L55 80 Q55 75 60 73 L80 73 Q85 75 85 80 L85 92" fill="url(#sandal1)" opacity="0.8" /> <!-- Boucle décorative -->
+          <circle cx="70" cy="78" r="4" fill="#10b981" opacity="0.8" />
+         </g> <!-- Sandale droite --> <g transform="translate(30, 10)"><!-- Semelle -->
+          <ellipse cx="100" cy="95" rx="35" ry="15" fill="url(#tire)" />
+          <path d="M70 90 Q100 85 130 90" stroke="#6b7280" stroke-width="1.5" fill="none" opacity="0.5" />
+          <path d="M72 95 Q100 90 128 95" stroke="#6b7280" stroke-width="1.5" fill="none" opacity="0.5" />
+          <path d="M75 100 Q100 95 125 100" stroke="#6b7280" stroke-width="1.5" fill="none" opacity="0.5" /> <!-- Lanières -->
+          <path d="M80 90 Q85 70 90 65 Q95 60 100 65 Q105 70 110 65 Q115 60 120 65 Q125 70 130 90" fill="url(#sandal1)" />
+          <path d="M85 92 L85 80 Q85 75 90 73 L110 73 Q115 75 115 80 L115 92" fill="url(#sandal1)" opacity="0.8" /> <!-- Boucle -->
+          <circle cx="100" cy="78" r="4" fill="#10b981" opacity="0.8" />
+         </g> <!-- Feuilles décoratives --> <ellipse cx="30" cy="40" rx="8" ry="12" fill="#10b981" opacity="0.6" transform="rotate(-20 30 40)" /> <ellipse cx="170" cy="50" rx="8" ry="12" fill="#10b981" opacity="0.6" transform="rotate(25 170 50)" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center justify-between mb-3">
+         <h4 class="text-xl font-bold" style="color: #0d503c;">Sandales Éco</h4><span class="px-3 py-1 rounded-full text-xs font-medium" style="background-color: rgba(245, 158, 11, 0.2); color: #f59e0b;">Nouveau</span>
+        </div>
+        <p class="mb-4" style="color: #4a5568;">Sandales confortables et stylées fabriquées à partir de pneus recyclés. Parfaites pour le quotidien.</p>
+        <ul class="space-y-2 text-sm" style="color: #4a5568;">
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Semelles antidérapantes</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Design moderne et tendance</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Tailles adultes et enfants</span></li>
+        </ul>
+       </div>
+      </div><!-- Product 3 -->
+      <div class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);">
+       <div class="h-56 flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%);">
+        <svg class="w-full h-full" viewbox="0 0 200 150" fill="none"><defs>
+          <lineargradient id="vase" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+          </lineargradient>
+         </defs> <!-- Vase décoratif --> <ellipse cx="100" cy="125" rx="35" ry="8" fill="#6d28d9" opacity="0.2" /> <path d="M70 125 L75 80 Q75 70 85 65 L115 65 Q125 70 125 80 L130 125 Z" fill="url(#vase)" /> <ellipse cx="100" cy="65" rx="20" ry="8" fill="#a78bfa" opacity="0.8" /> <path d="M75 100 Q100 95 125 100" stroke="#ffffff" stroke-width="2" opacity="0.3" fill="none" /> <path d="M77 110 Q100 105 123 110" stroke="#ffffff" stroke-width="2" opacity="0.3" fill="none" /> <!-- Plantes/Fleurs --> <g transform="translate(100, 55)">
+          <path d="M-15 0 Q-15 -25 -5 -30" stroke="#10b981" stroke-width="3" fill="none" />
+          <ellipse cx="-5" cy="-35" rx="8" ry="10" fill="#fbbf24" />
+          <circle cx="-5" cy="-35" r="3" fill="#f59e0b" />
+          <path d="M0 0 Q0 -30 0 -35" stroke="#10b981" stroke-width="3" fill="none" />
+          <ellipse cx="0" cy="-40" rx="9" ry="11" fill="#ec4899" />
+          <circle cx="0" cy="-40" r="3" fill="#db2777" />
+          <path d="M15 0 Q15 -28 8 -32" stroke="#10b981" stroke-width="3" fill="none" />
+          <ellipse cx="8" cy="-37" rx="8" ry="10" fill="#3b82f6" />
+          <circle cx="8" cy="-37" r="3" fill="#2563eb" />
+         </g> <!-- Recyclage badge --> <circle cx="160" cy="30" r="15" fill="#10b981" /> <path d="M155 27 L157 25 L159 27 M157 25 L157 30 M160 33 L158 35 L156 33 M158 35 L162 35" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <h4 class="text-xl font-bold mb-3" style="color: #0d503c;">Articles de Décoration</h4>
+        <p class="mb-4" style="color: #4a5568;">Objets décoratifs uniques pour la maison et le jardin, chaque pièce raconte une histoire de transformation.</p>
+        <ul class="space-y-2 text-sm" style="color: #4a5568;">
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Pièces artisanales uniques</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Personnalisation possible</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Idéal pour cadeaux éco-responsables</span></li>
+        </ul>
+       </div>
+      </div><!-- Product 4 -->
+      <div class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);">
+       <div class="h-56 flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%);">
+        <svg class="w-full h-full" viewbox="0 0 200 150" fill="none"><defs>
+          <lineargradient id="bench" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+          </lineargradient>
+         </defs> <!-- Sol/Ombre --> <ellipse cx="100" cy="135" rx="80" ry="8" fill="#1e40af" opacity="0.15" /> <!-- Banc public --> <!-- Pieds --> <rect x="40" y="95" width="8" height="40" rx="2" fill="#047857" /> <rect x="152" y="95" width="8" height="40" rx="2" fill="#047857" /> <!-- Lattes du dossier --> <rect x="45" y="70" width="110" height="8" rx="3" fill="url(#bench)" /> <rect x="45" y="82" width="110" height="8" rx="3" fill="url(#bench)" opacity="0.9" /> <!-- Lattes de l'assise --> <rect x="40" y="95" width="120" height="10" rx="3" fill="url(#bench)" /> <rect x="40" y="108" width="120" height="10" rx="3" fill="url(#bench)" opacity="0.9" /> <rect x="40" y="121" width="120" height="10" rx="3" fill="url(#bench)" opacity="0.85" /> <!-- Support dossier --> <rect x="50" y="75" width="6" height="25" rx="2" fill="#047857" opacity="0.8" /> <rect x="144" y="75" width="6" height="25" rx="2" fill="#047857" opacity="0.8" /> <!-- Détails --> <circle cx="55" cy="100" r="2" fill="#ffffff" opacity="0.4" /> <circle cx="145" cy="100" r="2" fill="#ffffff" opacity="0.4" /> <!-- Arbre décoratif à côté --> <ellipse cx="25" cy="130" rx="15" ry="5" fill="#047857" opacity="0.3" /> <rect x="22" y="90" width="6" height="40" rx="1" fill="#92400e" /> <circle cx="25" cy="75" r="20" fill="#10b981" opacity="0.7" /> <circle cx="18" cy="68" r="15" fill="#059669" opacity="0.7" /> <circle cx="32" cy="70" r="15" fill="#059669" opacity="0.7" /> <!-- Badge éco --> <circle cx="175" cy="25" r="12" fill="#fbbf24" /> <text x="175" y="30" text-anchor="middle" fill="#047857" font-size="16" font-weight="bold">
+          ♻
+         </text>
+        </svg>
+       </div>
+       <div class="p-6">
+        <h4 class="text-xl font-bold mb-3" style="color: #0d503c;">Mobilier Urbain</h4>
+        <p class="mb-4" style="color: #4a5568;">Bancs, poubelles et équipements urbains durables pour les espaces publics et privés.</p>
+        <ul class="space-y-2 text-sm" style="color: #4a5568;">
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Résistant aux UV et intempéries</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Installation facile</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Entretien minimal</span></li>
+        </ul>
+       </div>
+      </div><!-- Product 5 -->
+      <div class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff;">
+       <div class="h-48 flex items-center justify-center" style="background-color: #0d503c;">
+        <svg class="w-24 h-24" viewbox="0 0 100 100" fill="none"><rect x="20" y="40" width="60" height="35" rx="5" fill="#f59e0b" /> <rect x="25" y="45" width="20" height="25" rx="2" fill="#0d503c" opacity="0.3" /> <rect x="50" y="45" width="25" height="10" rx="2" fill="#0d503c" opacity="0.3" /> <rect x="50" y="60" width="25" height="10" rx="2" fill="#0d503c" opacity="0.3" /> <path d="M40 40 L50 25 L60 40" fill="#ffffff" opacity="0.5" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <h4 class="text-xl font-bold mb-3" style="color: #0d503c;">Conteneurs &amp; Bacs</h4>
+        <p class="mb-4" style="color: #4a5568;">Solutions de rangement et bacs de collecte pour entreprises et collectivités.</p>
+        <ul class="space-y-2 text-sm" style="color: #4a5568;">
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Capacités variées (50L à 500L)</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Empilables et emboîtables</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Marquage personnalisé</span></li>
+        </ul>
+       </div>
+      </div><!-- Product 6 -->
+      <div class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff;">
+       <div class="h-48 flex items-center justify-center" style="background-color: #1a7a5c;">
+        <svg class="w-24 h-24" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="35" fill="none" stroke="#f59e0b" stroke-width="8" /> <circle cx="50" cy="50" r="25" fill="none" stroke="#f59e0b" stroke-width="6" /> <circle cx="50" cy="50" r="15" fill="#f59e0b" /> <circle cx="50" cy="50" r="8" fill="#0d503c" />
+        </svg>
+       </div>
+       <div class="p-6">
+        <h4 class="text-xl font-bold mb-3" style="color: #0d503c;">Dalles Amortissantes</h4>
+        <p class="mb-4" style="color: #4a5568;">Revêtements de sol sécurisés pour aires de jeux et espaces sportifs.</p>
+        <ul class="space-y-2 text-sm" style="color: #4a5568;">
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Certification sécurité EN 1177</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Drainage intégré</span></li>
+         <li class="flex items-center space-x-2"><span style="color: #0d503c;">✓</span> <span>Installation rapide par clips</span></li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Impact Section -->
+   <section id="impact" class="py-20 md:py-28 relative" style="background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: rgba(255, 255, 255, 0.2); color: #ffffff;">Notre Engagement</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display mb-6" style="color: #ffffff;">Impact Social &amp; Environnemental</h2>
+      <p class="text-lg max-w-3xl mx-auto" style="color: rgba(255, 255, 255, 0.9);">Chaque produit EcoLife contribue à un double impact : protéger notre planète et transformer des vies.</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12 mb-16"><!-- Environmental Impact -->
+      <div class="p-8 rounded-3xl" style="background-color: rgba(255, 255, 255, 0.95);">
+       <div class="flex items-center space-x-4 mb-6">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background-color: #0d503c;"><span class="text-2xl">🌍</span>
+        </div>
+        <h3 class="text-2xl font-bold font-display" style="color: #0d503c;">Impact Environnemental</h3>
+       </div>
+       <div class="space-y-6">
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: rgba(13, 80, 60, 0.1);"><span class="text-xl">♻�����</span>
+         </div>
+         <div>
+          <h4 class="font-bold mb-1" style="color: #0d503c;">500+ Tonnes de Plastique Recyclées</h4>
+          <p style="color: #4a5568;">Équivalent à 25 millions de bouteilles plastiques détournées des océans et décharges.</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: rgba(13, 80, 60, 0.1);"><span class="text-xl">🛞</span>
+         </div>
+         <div>
+          <h4 class="font-bold mb-1" style="color: #0d503c;">50,000+ Pneus Valorisés</h4>
+          <p style="color: #4a5568;">Transformation de pneus usagés en semelles durables et dalles amortissantes.</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: rgba(13, 80, 60, 0.1);"><span class="text-xl">🌱</span>
+         </div>
+         <div>
+          <h4 class="font-bold mb-1" style="color: #0d503c;">-40% Émissions CO2</h4>
+          <p style="color: #4a5568;">Nos processus émettent 40% moins de CO2 que la fabrication traditionnelle.</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Social Impact -->
+      <div class="p-8 rounded-3xl" style="background-color: rgba(255, 255, 255, 0.95);">
+       <div class="flex items-center space-x-4 mb-6">
+        <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background-color: #f59e0b;"><span class="text-2xl">🤝</span>
+        </div>
+        <h3 class="text-2xl font-bold font-display" style="color: #0d503c;">Impact Social</h3>
+       </div>
+       <div class="space-y-6">
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: rgba(245, 158, 11, 0.2);"><span class="text-xl">👥</span>
+         </div>
+         <div>
+          <h4 class="font-bold mb-1" style="color: #0d503c;">Programme de Réinsertion</h4>
+          <p style="color: #4a5568;">80+ personnes sans-abri ont retrouvé dignité et autonomie grâce à nos programmes de formation et d'emploi.</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: rgba(245, 158, 11, 0.2);"><span class="text-xl">📚</span>
+         </div>
+         <div>
+          <h4 class="font-bold mb-1" style="color: #0d503c;">Formation Professionnelle</h4>
+          <p style="color: #4a5568;">Programmes de formation de 6 mois avec certification, incluant hébergement et accompagnement social.</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: rgba(245, 158, 11, 0.2);"><span class="text-xl">💼</span>
+         </div>
+         <div>
+          <h4 class="font-bold mb-1" style="color: #0d503c;">150+ Emplois Créés</h4>
+          <p style="color: #4a5568;">Emplois stables et dignifiants, avec salaires équitables et perspectives d'évolution.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Testimonials -->
+     <div class="text-center mb-10">
+      <h3 class="text-2xl font-bold font-display" style="color: #ffffff;">Témoignages</h3>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl" style="background-color: rgba(255, 255, 255, 0.95);">
+       <div class="flex items-center space-x-1 mb-4"><span style="color: #f59e0b;">★★★★★</span>
+       </div>
+       <p class="mb-4 italic" style="color: #4a5568;">"Grâce à EcoLife, j'ai retrouvé un travail et une raison de me lever chaque matin. Ils m'ont donné une seconde chance."</p>
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background-color: #0d503c;"><span>👨</span>
+        </div>
+        <div>
+         <div class="font-semibold" style="color: #0d503c;">
+          Moussa K.
+         </div>
+         <div class="text-sm" style="color: #4a5568;">
+          Ancien bénéficiaire, aujourd'hui chef d'équipe
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-6 rounded-2xl" style="background-color: rgba(255, 255, 255, 0.95);">
+       <div class="flex items-center space-x-1 mb-4"><span style="color: #f59e0b;">★★★★★</span>
+       </div>
+       <p class="mb-4 italic" style="color: #4a5568;">"Les pavés EcoLife sont plus durables et esthétiques que tout ce que nous avions utilisé auparavant. Un excellent investissement."</p>
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background-color: #1a7a5c;"><span>👩</span>
+        </div>
+        <div>
+         <div class="font-semibold" style="color: #0d503c;">
+          Marie-Claire D.
+         </div>
+         <div class="text-sm" style="color: #4a5568;">
+          Directrice des Services Municipaux
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-6 rounded-2xl" style="background-color: rgba(255, 255, 255, 0.95);">
+       <div class="flex items-center space-x-1 mb-4"><span style="color: #f59e0b;">★★★★★</span>
+       </div>
+       <p class="mb-4 italic" style="color: #4a5568;">"Investir dans EcoLife, c'est investir dans un avenir où profit et impact positif ne sont pas contradictoires."</p>
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background-color: #f59e0b;"><span>👨</span>
+        </div>
+        <div>
+         <div class="font-semibold" style="color: #0d503c;">
+          Thomas B.
+         </div>
+         <div class="text-sm" style="color: #4a5568;">
+          Investisseur Impact
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Partenariats Section -->
+   <section id="partenariats" class="py-20 md:py-28" style="background-color: #ffffff;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: rgba(13, 80, 60, 0.1); color: #0d503c;">Écosystème</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display mb-6" style="color: #0d503c;">Marché &amp; Partenariats</h2>
+      <p class="text-lg max-w-3xl mx-auto" style="color: #4a5568;">Une approche collaborative pour maximiser notre impact.</p>
+     </div><!-- Target Markets -->
+     <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="p-8 rounded-3xl card-hover" style="background-color: #f8faf9;">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background-color: #0d503c;"><span class="text-3xl">👤</span>
+       </div>
+       <h3 class="text-xl font-bold mb-4" style="color: #0d503c;">Particuliers</h3>
+       <p class="mb-4" style="color: #4a5568;">Consommateurs soucieux de l'environnement recherchant des produits durables pour leur quotidien.</p>
+       <ul class="space-y-2 text-sm" style="color: #4a5568;">
+        <li>• Sandales et accessoires mode</li>
+        <li>• Articles de décoration</li>
+        <li>• Aménagement extérieur</li>
+       </ul>
+      </div>
+      <div class="p-8 rounded-3xl card-hover" style="background-color: #f8faf9;">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background-color: #1a7a5c;"><span class="text-3xl">🏢</span>
+       </div>
+       <h3 class="text-xl font-bold mb-4" style="color: #0d503c;">Entreprises</h3>
+       <p class="mb-4" style="color: #4a5568;">Sociétés engagées dans la RSE et la réduction de leur empreinte environnementale.</p>
+       <ul class="space-y-2 text-sm" style="color: #4a5568;">
+        <li>• Aménagement des espaces</li>
+        <li>• Solutions de stockage</li>
+        <li>• Goodies éco-responsables</li>
+       </ul>
+      </div>
+      <div class="p-8 rounded-3xl card-hover" style="background-color: #f8faf9;">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background-color: #f59e0b;"><span class="text-3xl">🏛️</span>
+       </div>
+       <h3 class="text-xl font-bold mb-4" style="color: #0d503c;">Collectivités</h3>
+       <p class="mb-4" style="color: #4a5568;">Municipalités et gouvernements investissant dans des infrastructures durables.</p>
+       <ul class="space-y-2 text-sm" style="color: #4a5568;">
+        <li>• Mobilier urbain</li>
+        <li>• Aires de jeux sécurisées</li>
+        <li>• Revêtements de voirie</li>
+       </ul>
+      </div>
+     </div><!-- Partners Logos -->
+     <div class="p-8 rounded-3xl" style="background-color: #f8faf9;">
+      <h3 class="text-xl font-bold text-center mb-8" style="color: #0d503c;">Nos Partenaires Stratégiques</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+       <div class="p-6 rounded-xl text-center card-hover" style="background-color: #ffffff;">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full flex items-center justify-center" style="background-color: #0d503c;"><span class="text-2xl">🌐</span>
+        </div>
+        <div class="font-semibold text-sm" style="color: #0d503c;">
+         ONG Environnement
+        </div>
+       </div>
+       <div class="p-6 rounded-xl text-center card-hover" style="background-color: #ffffff;">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full flex items-center justify-center" style="background-color: #1a7a5c;"><span class="text-2xl">🏭</span>
+        </div>
+        <div class="font-semibold text-sm" style="color: #0d503c;">
+         Industries Locales
+        </div>
+       </div>
+       <div class="p-6 rounded-xl text-center card-hover" style="background-color: #ffffff;">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full flex items-center justify-center" style="background-color: #f59e0b;"><span class="text-2xl">🎓</span>
+        </div>
+        <div class="font-semibold text-sm" style="color: #0d503c;">
+         Universités
+        </div>
+       </div>
+       <div class="p-6 rounded-xl text-center card-hover" style="background-color: #ffffff;">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full flex items-center justify-center" style="background-color: #2d9a6e;"><span class="text-2xl">🤝</span>
+        </div>
+        <div class="font-semibold text-sm" style="color: #0d503c;">
+         Fondations Sociales
+        </div>
+       </div>
+      </div>
+     </div><!-- Competitive Advantages -->
+     <div class="mt-16 grid md:grid-cols-2 gap-8">
+      <div>
+       <h3 class="text-2xl font-bold font-display mb-6" style="color: #0d503c;">Ce Qui Nous Différencie</h3>
+       <div class="space-y-4">
+        <div class="flex items-start space-x-4 p-4 rounded-xl" style="background-color: #f8faf9;">
+         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background-color: #0d503c;"><span style="color: #f59e0b;">✓</span>
+         </div>
+         <div>
+          <h4 class="font-semibold" style="color: #0d503c;">Double Impact Mesurable</h4>
+          <p class="text-sm" style="color: #4a5568;">Chaque achat contribue à la protection de l'environnement ET à la réinsertion sociale.</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4 p-4 rounded-xl" style="background-color: #f8faf9;">
+         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background-color: #0d503c;"><span style="color: #f59e0b;">✓</span>
+         </div>
+         <div>
+          <h4 class="font-semibold" style="color: #0d503c;">Technologie Brevetée</h4>
+          <p class="text-sm" style="color: #4a5568;">Processus de transformation innovant développé avec nos partenaires universitaires.</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-4 p-4 rounded-xl" style="background-color: #f8faf9;">
+         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background-color: #0d503c;"><span style="color: #f59e0b;">✓</span>
+         </div>
+         <div>
+          <h4 class="font-semibold" style="color: #0d503c;">Traçabilité Complète</h4>
+          <p class="text-sm" style="color: #4a5568;">Chaque produit peut être tracé depuis la collecte jusqu'à la livraison.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-8 rounded-3xl" style="background-color: #0d503c;">
+       <h3 class="text-2xl font-bold font-display mb-6" style="color: #ffffff;">Chiffres Clés du Marché</h3>
+       <div class="space-y-6">
+        <div>
+         <div class="flex justify-between mb-2"><span style="color: rgba(255, 255, 255, 0.9);">Croissance du marché recyclage</span> <span class="font-bold" style="color: #f59e0b;">+15%/an</span>
+         </div>
+         <div class="h-2 rounded-full" style="background-color: rgba(255, 255, 255, 0.2);">
+          <div class="h-full rounded-full" style="width: 75%; background-color: #f59e0b;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span style="color: rgba(255, 255, 255, 0.9);">Demande produits éco-responsables</span> <span class="font-bold" style="color: #f59e0b;">+25%/an</span>
+         </div>
+         <div class="h-2 rounded-full" style="background-color: rgba(255, 255, 255, 0.2);">
+          <div class="h-full rounded-full" style="width: 90%; background-color: #f59e0b;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span style="color: rgba(255, 255, 255, 0.9);">Part de marché visée 2025</span> <span class="font-bold" style="color: #f59e0b;">12%</span>
+         </div>
+         <div class="h-2 rounded-full" style="background-color: rgba(255, 255, 255, 0.2);">
+          <div class="h-full rounded-full" style="width: 50%; background-color: #f59e0b;"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Actualités Section -->
+   <section id="actualites" class="py-20 md:py-28" style="background-color: #f8faf9;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: rgba(245, 158, 11, 0.2); color: #f59e0b;">Blog &amp; News</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display mb-6" style="color: #0d503c;">Actualités &amp; Événements</h2>
+      <p class="text-lg max-w-3xl mx-auto" style="color: #4a5568;">Restez informé de nos dernières initiatives et découvertes.</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Article 1 -->
+      <article class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff;">
+       <div class="h-48 flex items-center justify-center relative" style="background-color: #0d503c;"><span class="text-6xl">🌿</span> <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-medium" style="background-color: #f59e0b; color: #0d503c;">Innovation</span>
+       </div>
+       <div class="p-6">
+        <div class="text-sm mb-2" style="color: #4a5568;">
+         15 Janvier 2025
+        </div>
+        <h3 class="text-xl font-bold mb-3" style="color: #0d503c;">Nouveau procédé de recyclage : 30% plus efficace</h3>
+        <p class="mb-4" style="color: #4a5568;">Notre équipe R&amp;D a développé une nouvelle méthode de transformation qui augmente notre capacité de traitement tout en réduisant la consommation d'énergie.</p><a href="#" class="inline-flex items-center font-semibold transition-colors" style="color: #0d503c;"> Lire la suite 
+         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a>
+       </div>
+      </article><!-- Article 2 -->
+      <article class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff;">
+       <div class="h-48 flex items-center justify-center relative" style="background-color: #1a7a5c;"><span class="text-6xl">🎉</span> <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-medium" style="background-color: #f59e0b; color: #0d503c;">Événement</span>
+       </div>
+       <div class="p-6">
+        <div class="text-sm mb-2" style="color: #4a5568;">
+         28 Février 2025
+        </div>
+        <h3 class="text-xl font-bold mb-3" style="color: #0d503c;">Forum de l'Économie Circulaire 2025</h3>
+        <p class="mb-4" style="color: #4a5568;">EcoLife sera présent au Forum International de l'Économie Circulaire. Venez découvrir nos innovations et rencontrer notre équipe.</p><a href="#" class="inline-flex items-center font-semibold transition-colors" style="color: #0d503c;"> En savoir plus 
+         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a>
+       </div>
+      </article><!-- Article 3 -->
+      <article class="rounded-3xl overflow-hidden card-hover" style="background-color: #ffffff;">
+       <div class="h-48 flex items-center justify-center relative" style="background-color: #f59e0b;"><span class="text-6xl">🏆</span> <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-medium" style="background-color: #0d503c; color: #ffffff;">Récompense</span>
+       </div>
+       <div class="p-6">
+        <div class="text-sm mb-2" style="color: #4a5568;">
+         10 Mars 2025
+        </div>
+        <h3 class="text-xl font-bold mb-3" style="color: #0d503c;">Prix de l'Innovation Sociale 2025</h3>
+        <p class="mb-4" style="color: #4a5568;">Nous sommes fiers d'avoir reçu le Prix de l'Innovation Sociale pour notre programme de réinsertion professionnelle des personnes vulnérables.</p><a href="#" class="inline-flex items-center font-semibold transition-colors" style="color: #0d503c;"> Découvrir 
+         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a>
+       </div>
+      </article>
+     </div><!-- Newsletter -->
+     <div class="mt-16 p-8 md:p-12 rounded-3xl text-center" style="background-color: #0d503c;">
+      <h3 class="text-2xl md:text-3xl font-bold font-display mb-4" style="color: #ffffff;">Restez Informé</h3>
+      <p class="mb-8 max-w-2xl mx-auto" style="color: rgba(255, 255, 255, 0.9);">Inscrivez-vous à notre newsletter pour recevoir nos actualités, conseils sur l'économie circulaire et offres exclusives.</p>
+      <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto"><label for="newsletter-email" class="sr-only">Adresse email</label> <input type="email" id="newsletter-email" placeholder="Votre adresse email" class="flex-1 px-6 py-4 rounded-full text-gray-800 focus:outline-none focus:ring-2" style="background-color: #ffffff; focus:ring-color: #f59e0b;" required> <button type="submit" class="px-8 py-4 rounded-full font-semibold transition-all hover:scale-105" style="background-color: #f59e0b; color: #0d503c;"> S'inscrire </button>
+      </form>
+      <p id="newsletter-message" class="mt-4 text-sm" style="color: rgba(255, 255, 255, 0.7);"></p>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 md:py-28" style="background-color: #ffffff;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: rgba(13, 80, 60, 0.1); color: #0d503c;">Contactez-nous</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display mb-6" style="color: #0d503c;">Parlons de Votre Projet</h2>
+      <p class="text-lg max-w-3xl mx-auto" style="color: #4a5568;">Que vous soyez client, partenaire ou investisseur potentiel, nous sommes à votre écoute.</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Contact Form -->
+      <div class="p-8 rounded-3xl" style="background-color: #f8faf9;">
+       <h3 class="text-2xl font-bold font-display mb-6" style="color: #0d503c;">Envoyez-nous un Message</h3>
+       <form id="contact-form" class="space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+         <div><label for="contact-name" class="block text-sm font-medium mb-2" style="color: #0d503c;">Nom complet</label> <input type="text" id="contact-name" name="name" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 transition-colors" style="border-color: #e2e8f0; background-color: #ffffff;" placeholder="Votre nom" required>
+         </div>
+         <div><label for="contact-email" class="block text-sm font-medium mb-2" style="color: #0d503c;">Email</label> <input type="email" id="contact-email" name="email" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 transition-colors" style="border-color: #e2e8f0; background-color: #ffffff;" placeholder="votre@email.com" required>
+         </div>
+        </div>
+        <div><label for="contact-subject" class="block text-sm font-medium mb-2" style="color: #0d503c;">Sujet</label> <select id="contact-subject" name="subject" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 transition-colors" style="border-color: #e2e8f0; background-color: #ffffff;" required> <option value="">Sélectionnez un sujet</option> <option value="produits">Demande de produits</option> <option value="partenariat">Proposition de partenariat</option> <option value="investissement">Opportunité d'investissement</option> <option value="emploi">Candidature / Emploi</option> <option value="presse">Contact Presse</option> <option value="autre">Autre</option> </select>
+        </div>
+        <div><label for="contact-message" class="block text-sm font-medium mb-2" style="color: #0d503c;">Message</label> <textarea id="contact-message" name="message" rows="5" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 transition-colors resize-none" style="border-color: #e2e8f0; background-color: #ffffff;" placeholder="Décrivez votre projet ou votre demande..." required></textarea>
+        </div><button type="submit" class="w-full py-4 rounded-xl font-semibold text-lg transition-all hover:scale-[1.02]" style="background-color: #0d503c; color: #ffffff;"> Envoyer le Message </button>
+       </form>
+       <p id="contact-message-status" class="mt-4 text-center font-medium" style="color: #0d503c;"></p>
+      </div><!-- Contact Info -->
+      <div>
+       <div class="p-8 rounded-3xl mb-8" style="background-color: #0d503c;">
+        <h3 class="text-2xl font-bold font-display mb-6" style="color: #ffffff;">Informations de Contact</h3>
+        <div class="space-y-6">
+         <div class="flex items-start space-x-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background-color: rgba(245, 158, 11, 0.2);"><span class="text-xl">📍</span>
+          </div>
+          <div>
+           <h4 class="font-semibold" style="color: #ffffff;">Adresse</h4>
+           <p style="color: rgba(255, 255, 255, 0.8);">24 rue Amalé, Ma Campagne<br>
+            Ngaliema, Kinshasa<br>
+            RDC</p>
+          </div>
+         </div>
+         <div class="flex items-start space-x-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background-color: rgba(245, 158, 11, 0.2);"><span class="text-xl">📧</span>
+          </div>
+          <div>
+           <h4 class="font-semibold" style="color: #ffffff;">Email</h4>
+           <p id="contact-email-display" style="color: rgba(255, 255, 255, 0.8);">contact@myecolife.com</p>
+          </div>
+         </div>
+         <div class="flex items-start space-x-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background-color: rgba(245, 158, 11, 0.2);"><span class="text-xl">📞</span>
+          </div>
+          <div>
+           <h4 class="font-semibold" style="color: #ffffff;">Téléphone</h4>
+           <p style="color: rgba(255, 255, 255, 0.8);">+243 857 050 212</p>
+          </div>
+         </div>
+         <div class="flex items-start space-x-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background-color: rgba(245, 158, 11, 0.2);"><span class="text-xl">🕐</span>
+          </div>
+          <div>
+           <h4 class="font-semibold" style="color: #ffffff;">Horaires</h4>
+           <p style="color: rgba(255, 255, 255, 0.8);">Lun - Ven : 8h00 - 18h00<br>
+            Sam : 9h00 - 13h00</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Investment CTA -->
+       <div class="p-8 rounded-3xl" style="background-color: #f59e0b;">
+        <h3 class="text-2xl font-bold font-display mb-4" style="color: #0d503c;">Investisseurs</h3>
+        <p class="mb-6" style="color: #0d503c;">Rejoignez notre aventure et participez à la construction d'un avenir durable et solidaire. Découvrez nos opportunités d'investissement à impact.</p>
+        <ul class="space-y-3 mb-6">
+         <li class="flex items-center space-x-2" style="color: #0d503c;"><span class="font-bold">✓</span> <span>ROI social et financier prouvé</span></li>
+         <li class="flex items-center space-x-2" style="color: #0d503c;"><span class="font-bold">✓</span> <span>Rapports d'impact trimestriels</span></li>
+         <li class="flex items-center space-x-2" style="color: #0d503c;"><span class="font-bold">✓</span> <span>Accompagnement personnalisé</span></li>
+        </ul><a href="#contact-form" class="inline-flex items-center px-6 py-3 rounded-full font-semibold transition-all hover:scale-105" style="background-color: #0d503c; color: #ffffff;"> Demander le Dossier Investisseur 
+         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer style="background-color: #0d503c;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12"><!-- Brand -->
+      <div class="lg:col-span-1">
+       <div class="flex items-center space-x-3 mb-6">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: #f59e0b;">
+         <svg class="w-7 h-7" viewbox="0 0 24 24" fill="none" stroke="#0d503c" stroke-width="2.5"><path d="M12 3c-1.5 2-3 4-3 6.5C9 12 10.5 14 12 14s3-2 3-4.5C15 7 13.5 5 12 3z" /> <path d="M12 14v7" /> <path d="M9 18c-2 0-4-1-4-3 0-1.5 1-2.5 2-3" /> <path d="M15 18c2 0 4-1 4-3 0-1.5-1-2.5-2-3" />
+         </svg>
+        </div><span class="text-2xl font-bold font-display" style="color: #ffffff;">EcoLife</span>
+       </div>
+       <p class="mb-6" style="color: rgba(255, 255, 255, 0.8);">Transformer les déchets en opportunités, une vie à la fois.</p>
+       <div class="flex space-x-4"><a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background-color: rgba(255, 255, 255, 0.1);"> <span style="color: #ffffff;">f</span> </a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background-color: rgba(255, 255, 255, 0.1);"> <span style="color: #ffffff;">in</span> </a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background-color: rgba(255, 255, 255, 0.1);"> <span style="color: #ffffff;">tw</span> </a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background-color: rgba(255, 255, 255, 0.1);"> <span style="color: #ffffff;">ig</span> </a>
+       </div>
+      </div><!-- Quick Links -->
+      <div>
+       <h4 class="font-bold mb-6" style="color: #ffffff;">Navigation</h4>
+       <ul class="space-y-3">
+        <li><a href="#accueil" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Accueil</a></li>
+        <li><a href="#apropos" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">À Propos</a></li>
+        <li><a href="#activites" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Nos Produits</a></li>
+        <li><a href="#impact" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Impact</a></li>
+        <li><a href="#actualites" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Actualités</a></li>
+       </ul>
+      </div><!-- Products -->
+      <div>
+       <h4 class="font-bold mb-6" style="color: #ffffff;">Produits</h4>
+       <ul class="space-y-3">
+        <li><a href="#activites" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Pavés Écologiques</a></li>
+        <li><a href="#activites" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Sandales Éco</a></li>
+        <li><a href="#activites" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Mobilier Urbain</a></li>
+        <li><a href="#activites" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Décoration</a></li>
+        <li><a href="#activites" class="transition-colors" style="color: rgba(255, 255, 255, 0.8);">Dalles Sport</a></li>
+       </ul>
+      </div><!-- Contact -->
+      <div>
+       <h4 class="font-bold mb-6" style="color: #ffffff;">Contact</h4>
+       <ul class="space-y-3" style="color: rgba(255, 255, 255, 0.8);">
+        <li>24 rue Amalé, Ma Campagne</li>
+        <li>Ngaliema, Kinshasa, RDC</li>
+        <li>contact@myecolife.com</li>
+        <li>+243 857 050 212</li>
+       </ul>
+      </div>
+     </div>
+     <div class="pt-8 border-t flex flex-col md:flex-row justify-between items-center" style="border-color: rgba(255, 255, 255, 0.1);">
+      <p style="color: rgba(255, 255, 255, 0.6);">© 2025 EcoLife. Tous droits réservés.</p>
+      <div class="flex space-x-6 mt-4 md:mt-0"><a href="#" class="text-sm transition-colors" style="color: rgba(255, 255, 255, 0.6);">Mentions Légales</a> <a href="#" class="text-sm transition-colors" style="color: rgba(255, 255, 255, 0.6);">Politique de Confidentialité</a> <a href="#" class="text-sm transition-colors" style="color: rgba(255, 255, 255, 0.6);">CGV</a>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Translation system
+    let currentLang = 'fr';
+    
+    const translations = {
+      fr: {
+        // Navigation
+        nav_home: "Accueil",
+        nav_about: "À Propos",
+        nav_products: "Produits",
+        nav_impact: "Impact",
+        nav_contact: "Contact",
+        
+        // Hero Section
+        hero_badge: "🌍 Impact Positif Garanti",
+        hero_btn_products: "Découvrir Nos Produits",
+        hero_btn_contact: "Nous Contacter",
+        
+        // Stats
+        stat1: "Tonnes Recyclées",
+        stat2: "Emplois Créés",
+        stat3: "Vies Transformées",
+        stat4: "Partenaires",
+        
+        // About Section
+        about_title: "À Propos d'EcoLife",
+        about_intro: "Fondée en 2020, EcoLife transforme les déchets plastiques et les pneus usagés en produits durables, tout en créant des opportunités d'emploi pour les personnes en situation de vulnérabilité.",
+        mission_title: "Mission",
+        vision_title: "Vision",
+        vision_text: "Devenir le leader africain de l'économie circulaire inclusive d'ici 2030.",
+        values_title: "Valeurs",
+        values_text: "Innovation, Solidarité, Durabilité, Intégrité",
+        leadership_title: "Notre Leadership",
+        leadership_subtitle: "Une vision audacieuse portée par des leaders engagés",
+        
+        // Products Section
+        products_title: "Nos Activités & Produits",
+        products_intro: "Des produits innovants fabriqués à partir de déchets recyclés, alliant qualité, durabilité et responsabilité sociale.",
+        process_title: "Notre Processus de Fabrication",
+        step1_title: "1. Collecte",
+        step1_desc: "Récupération des plastiques et pneus usagés auprès de nos partenaires",
+        step2_title: "2. Tri & Nettoyage",
+        step2_desc: "Sélection rigoureuse et préparation des matériaux",
+        step3_title: "3. Transformation",
+        step3_desc: "Broyage, fusion et moulage avec notre technologie brevetée",
+        step4_title: "4. Produit Fini",
+        step4_desc: "Contrôle qualité et distribution de produits durables",
+        
+        // Product Cards
+        product1_title: "Pavés Écologiques",
+        product1_desc: "Pavés autobloquants fabriqués à partir de plastique recyclé. Plus résistants et durables que le béton traditionnel.",
+        product2_title: "Sandales Éco",
+        product2_desc: "Sandales confortables et stylées fabriquées à partir de pneus recyclés. Parfaites pour le quotidien.",
+        product3_title: "Articles de Décoration",
+        product3_desc: "Objets décoratifs uniques pour la maison et le jardin, chaque pièce raconte une histoire de transformation.",
+        product4_title: "Mobilier Urbain",
+        product4_desc: "Bancs, poubelles et équipements urbains durables pour les espaces publics et privés.",
+        product5_title: "Conteneurs & Bacs",
+        product5_desc: "Solutions de rangement et bacs de collecte pour entreprises et collectivités.",
+        product6_title: "Dalles Amortissantes",
+        product6_desc: "Revêtements de sol sécurisés pour aires de jeux et espaces sportifs.",
+        
+        // Impact Section
+        impact_title: "Impact Social & Environnemental",
+        impact_subtitle: "Chaque produit EcoLife contribue à un double impact : protéger notre planète et transformer des vies.",
+        env_impact_title: "Impact Environnemental",
+        social_impact_title: "Impact Social",
+        env_stat1: "500+ Tonnes de Plastique Recyclées",
+        env_stat1_desc: "Équivalent à 25 millions de bouteilles plastiques détournées des océans et décharges.",
+        env_stat2: "50,000+ Pneus Valorisés",
+        env_stat2_desc: "Transformation de pneus usagés en semelles durables et dalles amortissantes.",
+        env_stat3: "-40% Émissions CO2",
+        env_stat3_desc: "Nos processus émettent 40% moins de CO2 que la fabrication traditionnelle.",
+        social_stat1: "Programme de Réinsertion",
+        social_stat1_desc: "80+ personnes sans-abri ont retrouvé dignité et autonomie grâce à nos programmes de formation et d'emploi.",
+        social_stat2: "Formation Professionnelle",
+        social_stat2_desc: "Programmes de formation de 6 mois avec certification, incluant hébergement et accompagnement social.",
+        social_stat3: "150+ Emplois Créés",
+        social_stat3_desc: "Emplois stables et dignifiants, avec salaires équitables et perspectives d'évolution.",
+        testimonials_title: "Témoignages",
+        
+        // Partnership Section
+        partnership_title: "Marché & Partenariats",
+        partnership_subtitle: "Une approche collaborative pour maximiser notre impact.",
+        market1_title: "Particuliers",
+        market1_desc: "Consommateurs soucieux de l'environnement recherchant des produits durables pour leur quotidien.",
+        market2_title: "Entreprises",
+        market2_desc: "Sociétés engagées dans la RSE et la réduction de leur empreinte environnementale.",
+        market3_title: "Collectivités",
+        market3_desc: "Municipalités et gouvernements investissant dans des infrastructures durables.",
+        partners_title: "Nos Partenaires Stratégiques",
+        
+        // News Section
+        news_title: "Actualités & Événements",
+        news_subtitle: "Restez informé de nos dernières initiatives et découvertes.",
+        newsletter_title: "Restez Informé",
+        newsletter_text: "Inscrivez-vous à notre newsletter pour recevoir nos actualités, conseils sur l'économie circulaire et offres exclusives.",
+        newsletter_placeholder: "Votre adresse email",
+        newsletter_btn: "S'inscrire",
+        
+        // Contact Section
+        contact_title: "Parlons de Votre Projet",
+        contact_subtitle: "Que vous soyez client, partenaire ou investisseur potentiel, nous sommes à votre écoute.",
+        contact_form_title: "Envoyez-nous un Message",
+        contact_info_title: "Informations de Contact",
+        contact_name: "Nom complet",
+        contact_email_label: "Email",
+        contact_subject: "Sujet",
+        contact_message: "Message",
+        contact_send: "Envoyer le Message",
+        investors_title: "Investisseurs",
+        
+        // Footer
+        footer_tagline: "Transformer les déchets en opportunités, une vie à la fois.",
+        footer_nav: "Navigation",
+        footer_products: "Produits",
+        footer_contact: "Contact"
+      },
+      en: {
+        // Navigation
+        nav_home: "Home",
+        nav_about: "About",
+        nav_products: "Products",
+        nav_impact: "Impact",
+        nav_contact: "Contact",
+        
+        // Hero Section
+        hero_badge: "🌍 Guaranteed Positive Impact",
+        hero_btn_products: "Discover Our Products",
+        hero_btn_contact: "Contact Us",
+        
+        // Stats
+        stat1: "Tons Recycled",
+        stat2: "Jobs Created",
+        stat3: "Lives Transformed",
+        stat4: "Partners",
+        
+        // About Section
+        about_title: "About EcoLife",
+        about_intro: "Founded in 2020, EcoLife transforms plastic waste and used tires into sustainable products, while creating employment opportunities for vulnerable people.",
+        mission_title: "Mission",
+        vision_title: "Vision",
+        vision_text: "Become the African leader in inclusive circular economy by 2030.",
+        values_title: "Values",
+        values_text: "Innovation, Solidarity, Sustainability, Integrity",
+        leadership_title: "Our Leadership",
+        leadership_subtitle: "A bold vision carried by committed leaders",
+        
+        // Products Section
+        products_title: "Our Activities & Products",
+        products_intro: "Innovative products made from recycled waste, combining quality, durability and social responsibility.",
+        process_title: "Our Manufacturing Process",
+        step1_title: "1. Collection",
+        step1_desc: "Recovery of plastics and used tires from our partners",
+        step2_title: "2. Sorting & Cleaning",
+        step2_desc: "Rigorous selection and preparation of materials",
+        step3_title: "3. Transformation",
+        step3_desc: "Grinding, melting and molding with our patented technology",
+        step4_title: "4. Finished Product",
+        step4_desc: "Quality control and distribution of sustainable products",
+        
+        // Product Cards
+        product1_title: "Eco Pavers",
+        product1_desc: "Interlocking pavers made from recycled plastic. More resistant and durable than traditional concrete.",
+        product2_title: "Eco Sandals",
+        product2_desc: "Comfortable and stylish sandals made from recycled tires. Perfect for everyday wear.",
+        product3_title: "Decorative Items",
+        product3_desc: "Unique decorative objects for home and garden, each piece tells a story of transformation.",
+        product4_title: "Urban Furniture",
+        product4_desc: "Benches, bins and durable urban equipment for public and private spaces.",
+        product5_title: "Containers & Bins",
+        product5_desc: "Storage solutions and collection bins for businesses and communities.",
+        product6_title: "Impact Absorbing Tiles",
+        product6_desc: "Secure flooring for playgrounds and sports areas.",
+        
+        // Impact Section
+        impact_title: "Social & Environmental Impact",
+        impact_subtitle: "Every EcoLife product contributes to a dual impact: protecting our planet and transforming lives.",
+        env_impact_title: "Environmental Impact",
+        social_impact_title: "Social Impact",
+        env_stat1: "500+ Tons of Plastic Recycled",
+        env_stat1_desc: "Equivalent to 25 million plastic bottles diverted from oceans and landfills.",
+        env_stat2: "50,000+ Tires Recovered",
+        env_stat2_desc: "Transformation of used tires into durable soles and impact-absorbing tiles.",
+        env_stat3: "-40% CO2 Emissions",
+        env_stat3_desc: "Our processes emit 40% less CO2 than traditional manufacturing.",
+        social_stat1: "Reintegration Program",
+        social_stat1_desc: "80+ homeless people have regained dignity and autonomy through our training and employment programs.",
+        social_stat2: "Professional Training",
+        social_stat2_desc: "6-month training programs with certification, including accommodation and social support.",
+        social_stat3: "150+ Jobs Created",
+        social_stat3_desc: "Stable and dignified jobs, with fair wages and career prospects.",
+        testimonials_title: "Testimonials",
+        
+        // Partnership Section
+        partnership_title: "Market & Partnerships",
+        partnership_subtitle: "A collaborative approach to maximize our impact.",
+        market1_title: "Individuals",
+        market1_desc: "Environmentally conscious consumers seeking sustainable products for their daily lives.",
+        market2_title: "Businesses",
+        market2_desc: "Companies committed to CSR and reducing their environmental footprint.",
+        market3_title: "Communities",
+        market3_desc: "Municipalities and governments investing in sustainable infrastructure.",
+        partners_title: "Our Strategic Partners",
+        
+        // News Section
+        news_title: "News & Events",
+        news_subtitle: "Stay informed about our latest initiatives and discoveries.",
+        newsletter_title: "Stay Informed",
+        newsletter_text: "Subscribe to our newsletter to receive our news, circular economy tips and exclusive offers.",
+        newsletter_placeholder: "Your email address",
+        newsletter_btn: "Subscribe",
+        
+        // Contact Section
+        contact_title: "Let's Talk About Your Project",
+        contact_subtitle: "Whether you are a customer, partner or potential investor, we are listening.",
+        contact_form_title: "Send Us a Message",
+        contact_info_title: "Contact Information",
+        contact_name: "Full Name",
+        contact_email_label: "Email",
+        contact_subject: "Subject",
+        contact_message: "Message",
+        contact_send: "Send Message",
+        investors_title: "Investors",
+        
+        // Footer
+        footer_tagline: "Transforming waste into opportunities, one life at a time.",
+        footer_nav: "Navigation",
+        footer_products: "Products",
+        footer_contact: "Contact"
+      }
+    };
+    
+    function switchLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('current-lang').textContent = lang.toUpperCase();
+      
+      // Update all nav links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.textContent = link.getAttribute(`data-${lang}`);
+      });
+      
+      // Update all translatable elements
+      document.querySelectorAll('[data-translate]').forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang][key]) {
+          element.textContent = translations[lang][key];
+        }
+      });
+      
+      // Update placeholders
+      document.querySelectorAll('[data-translate-placeholder]').forEach(element => {
+        const key = element.getAttribute('data-translate-placeholder');
+        if (translations[lang][key]) {
+          element.placeholder = translations[lang][key];
+        }
+      });
+    }
+
+    const defaultConfig = {
+      hero_title: "Transformer les Déchets en Opportunités",
+      hero_subtitle: "Pionnier du recyclage des plastiques et pneus usagés, EcoLife crée des produits durables tout en offrant une seconde chance aux personnes vulnérables.",
+      mission_text: "Transformer les déchets plastiques en produits durables tout en réinsérant les personnes vulnérables.",
+      contact_email: "contact@myecolife.com",
+      background_color: "#ffffff",
+      surface_color: "#f5f5f5",
+      text_color: "#666666",
+      primary_color: "#1a1a1a",
+      accent_color: "#000000",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // Créer des particules flottantes
+    function createParticles() {
+      const container = document.getElementById('particles-container');
+      if (!container) return;
+      
+      setInterval(() => {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animation = `particle-float ${3 + Math.random() * 2}s ease-out forwards`;
+        particle.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(particle);
+        
+        setTimeout(() => particle.remove(), 5000);
+      }, 300);
+    }
+    
+    // Ajouter des animations au scroll
+    function animateOnScroll() {
+      const elements = document.querySelectorAll('.bounce-icon, .float-icon');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      elements.forEach(el => observer.observe(el));
+    }
+
+    async function onConfigChange(newConfig) {
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const missionText = document.getElementById('mission-text');
+      const contactEmailDisplay = document.getElementById('contact-email-display');
+
+      if (heroTitle) {
+        heroTitle.textContent = newConfig.hero_title || defaultConfig.hero_title;
+      }
+      if (heroSubtitle) {
+        heroSubtitle.textContent = newConfig.hero_subtitle || defaultConfig.hero_subtitle;
+      }
+      if (missionText) {
+        missionText.textContent = newConfig.mission_text || defaultConfig.mission_text;
+      }
+      if (contactEmailDisplay) {
+        contactEmailDisplay.textContent = newConfig.contact_email || defaultConfig.contact_email;
+      }
+
+      // Apply font family
+      const fontFamily = newConfig.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+
+      // Apply font size scaling
+      const baseSize = newConfig.font_size || defaultConfig.font_size;
+      document.documentElement.style.fontSize = `${baseSize}px`;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              cfg.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              cfg.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => {
+            cfg.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (value) => {
+            cfg.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ["hero_title", cfg.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", cfg.hero_subtitle || defaultConfig.hero_subtitle],
+        ["mission_text", cfg.mission_text || defaultConfig.mission_text],
+        ["contact_email", cfg.contact_email || defaultConfig.contact_email]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+      config = window.elementSdk.config || config;
+    }
+
+    // Language toggle
+    const langToggle = document.getElementById('lang-toggle');
+    const langToggleMobile = document.getElementById('lang-toggle-mobile');
+    
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        switchLanguage(currentLang === 'fr' ? 'en' : 'fr');
+      });
+    }
+    
+    if (langToggleMobile) {
+      langToggleMobile.addEventListener('click', () => {
+        switchLanguage(currentLang === 'fr' ? 'en' : 'fr');
+      });
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close mobile menu when clicking a link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Newsletter form
+    const newsletterForm = document.getElementById('newsletter-form');
+    const newsletterMessage = document.getElementById('newsletter-message');
+    
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletter-email').value;
+        if (email) {
+          const message = currentLang === 'fr' ? '✓ Merci ! Vous êtes inscrit à notre newsletter.' : '✓ Thank you! You are subscribed to our newsletter.';
+          newsletterMessage.textContent = message;
+          newsletterMessage.style.color = '#ffffff';
+          document.getElementById('newsletter-email').value = '';
+        }
+      });
+    }
+
+    // Contact form
+    const contactForm = document.getElementById('contact-form');
+    const contactMessageStatus = document.getElementById('contact-message-status');
+    
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(contactForm);
+        const message = currentLang === 'fr' 
+          ? '✓ Message envoyé avec succ��s ! Nous vous répondrons dans les plus brefs délais.' 
+          : '✓ Message sent successfully! We will respond to you shortly.';
+        contactMessageStatus.textContent = message;
+        contactMessageStatus.style.color = '#0d503c';
+        contactForm.reset();
+        
+        setTimeout(() => {
+          contactMessageStatus.textContent = '';
+        }, 5000);
+      });
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Apply initial config
+    onConfigChange(config);
+    
+    // Initialiser les animations
+    createParticles();
+    animateOnScroll();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bde6886131d3575',t:'MTc2ODQwNzA3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
